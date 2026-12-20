@@ -14,6 +14,11 @@ output "workspace_id" {
   value       = azurerm_databricks_workspace.main.workspace_id
 }
 
+output "workspace_resource_id" {
+  description = "Azure Databricks workspace resource ID"
+  value       = azurerm_databricks_workspace.main.id
+}
+
 output "access_connector_id" {
   description = "Access Connector resource ID"
   value       = azurerm_databricks_access_connector.main.id

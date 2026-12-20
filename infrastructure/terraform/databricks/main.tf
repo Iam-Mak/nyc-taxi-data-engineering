@@ -1,8 +1,7 @@
 
-# Azure Databricks workspace
+# Azure Databricks Workspace
 resource "azurerm_databricks_workspace" "main" {
-  name = var.workspace_name
-
+  name                = var.workspace_name
   resource_group_name = data.terraform_remote_state.foundation.outputs.resource_group_name
   location            = data.terraform_remote_state.foundation.outputs.resource_group_location
 
@@ -25,9 +24,12 @@ resource "azurerm_databricks_access_connector" "main" {
   tags = data.terraform_remote_state.foundation.outputs.common_tags
 }
 
-# Allow the connector's managed identity to access ADLS Gen2
+# Grant the Access Connector managed identity access to ADLS Gen2 containers
 resource "azurerm_role_assignment" "storage_access" {
-  scope                = data.terraform_remote_state.foundation.outputs.storage_account_id
+  for_each = toset(["raw", "bronze", "silver", "gold", "managed"])
+
+  scope = "${data.terraform_remote_state.foundation.outputs.storage_account_id}/blobServices/default/containers/${each.value}"
+
   role_definition_name = "Storage Blob Data Contributor"
 
   principal_id   = azurerm_databricks_access_connector.main.identity[0].principal_id
