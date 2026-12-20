@@ -1,3 +1,4 @@
+
 # Resource Group
 resource "azurerm_resource_group" "main" {
   name     = var.resource_group_name
@@ -13,16 +14,31 @@ resource "azurerm_storage_account" "main" {
   location            = azurerm_resource_group.main.location
 
   account_kind             = "StorageV2"
-  account_tier              = "Standard"
+  account_tier             = "Standard"
   account_replication_type = "LRS"
 
-  is_hns_enabled  = true
-  min_tls_version = "TLS1_2"
+  is_hns_enabled = true
+
+  min_tls_version                   = "TLS1_2"
+  https_traffic_only_enabled        = true
+  allow_nested_items_to_be_public   = false
+  infrastructure_encryption_enabled = true
+
+  blob_properties {
+
+    delete_retention_policy {
+      days = 7
+    }
+
+    container_delete_retention_policy {
+      days = 7
+    }
+  }
 
   tags = local.common_tags
 }
 
-# ADLS Gen2 containers
+# ADLS Gen2 Containers
 resource "azurerm_storage_container" "main" {
   for_each = local.containers
 
