@@ -1,21 +1,31 @@
+variable "subscription_id" {
+  description = "Azure subscription ID for infrastructure deployment"
+  type        = string
+  nullable    = false
+}
+
 variable "storage_credential_name" {
   description = "Unity Catalog storage credential name"
   type        = string
+  nullable    = false
 }
 
 variable "external_location_name" {
   description = "Unity Catalog external location name"
   type        = string
+  nullable    = false
 }
 
 variable "catalog_name" {
-  description = "Main Unity Catalog name for the NYC Taxi data domain"
+  description = "Unity Catalog catalog name for the NYC Taxi data domain"
   type        = string
+  nullable    = false
 }
 
 variable "schema_names" {
   description = "Unity Catalog data processing layer schemas"
   type        = set(string)
+  nullable    = false
 
   validation {
     condition = (

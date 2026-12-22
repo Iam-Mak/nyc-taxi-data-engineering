@@ -1,4 +1,3 @@
-
 terraform {
   required_version = ">= 1.5.0"
 
@@ -17,8 +16,11 @@ terraform {
 
 provider "azurerm" {
   features {}
+
+  subscription_id = var.subscription_id
 }
 
 provider "databricks" {
-  host = data.terraform_remote_state.databricks.outputs.workspace_url
+  host      = data.terraform_remote_state.databricks.outputs.workspace_url
+  auth_type = "azure-cli"
 }

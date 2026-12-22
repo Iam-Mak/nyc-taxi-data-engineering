@@ -23,3 +23,16 @@ output "schema_names" {
   description = "Unity Catalog processing layer schemas"
   value       = [for schema in databricks_schema.layers : schema.name]
 }
+
+output "managed_external_location_name" {
+  description = "Unity Catalog managed storage external location"
+  value       = databricks_external_location.managed.name
+}
+
+output "layer_external_location_names" {
+  description = "External locations for Bronze, Silver and Gold"
+  value = {
+    for layer, location in databricks_external_location.layers :
+    layer => location.name
+  }
+}
